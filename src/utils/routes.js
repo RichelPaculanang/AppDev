@@ -4,6 +4,6 @@ export default {
   REGISTER: 'Register',
 
   // Main
-HOME: 'Home',
-PROFILE: 'Profile',
+  HOME: 'Home',
+  PROFILE: 'Profile',
 };
