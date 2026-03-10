@@ -1,10 +1,12 @@
-import { useState } from 'react';
-import { Alert, Platform, Text, TouchableOpacity, View } from 'react-native';
+import { useState, useEffect } from 'react';
+import { Alert, Image, Platform, Text, TouchableOpacity, View } from 'react-native';
 
 import { useNavigation } from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
 import CustomButton from '../../components/CustomButton';
 import CustomTextInput from '../../components/CustomTextInput';
 import { ROUTES } from '../../utils';
+import { userRegister, resetRegister } from '../../app/reducers/auth';
 
 const cardStyle = {
   backgroundColor: '#e6dae0',
@@ -25,19 +27,63 @@ const cardStyle = {
   }),
 };
 const Register = () => {
-  const [createEmail, setCreateEmail] = useState('');
+  const [createUsername, setCreateUsername] = useState('');
   const [createPassword, setCreatePassword] = useState(''); 
   const [confirmPassword, setConfirmPassword] = useState('');
 
   const navigation = useNavigation();
+  const dispatch = useDispatch();
+  const { isLoading, isError, registerMessage } = useSelector(state => state.auth);
+
+  useEffect(() => {
+    if (registerMessage && !isError) {
+      Alert.alert('Registration Successful', registerMessage);
+      dispatch(resetRegister());
+      navigation.navigate(ROUTES.LOGIN);
+    }
+    if (isError && registerMessage) {
+      Alert.alert('Registration Failed', registerMessage);
+      dispatch(resetRegister());
+    }
+  }, [isError, registerMessage, navigation, dispatch]);
+
+  const handleRegister = () => {
+
+    console.log("REGISTER DATA:", createUsername, createPassword, confirmPassword );
+
+    if (createUsername === '' || createPassword === '' || confirmPassword === '') {
+      Alert.alert('Incomplete Form', 'Please fill in all fields!');
+      return;
+    }
+    if (createPassword !== confirmPassword) {
+      Alert.alert('Password Mismatch', 'Passwords do not match!');
+      return;
+    }
+    dispatch(userRegister({
+      password: createPassword,
+      username: createUsername
+    }));
+  };
+
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#f0f0f0' }}>
       <View style={cardStyle}>
+        <Image
+          source={require('../../assets/logo.png')}
+          style={{
+            width: 120,
+            height: 120,
+            marginBottom: 20,
+            resizeMode: 'contain',
+            alignSelf: 'center',
+          }}
+        />
         <View style={{ alignItems: 'center', justifyContent: 'center' }}>
           <CustomTextInput
-            label={'Email Address'}
-            placeholder={'email'}
-            value={val => setCreateEmail(val)}
+            label={'Username'}
+            placeholder={'username'}
+            value={createUsername}
+            onChangeText={setCreateUsername}
             containerStyle={{
               width: '100%',
               marginBottom: 15,
@@ -55,7 +101,8 @@ const Register = () => {
           <CustomTextInput
             label={'Password'}
             placeholder={'password'}
-            value={val => setCreatePassword(val)}
+            value={createPassword}
+            onChangeText={setCreatePassword}
             containerStyle={{
               width: '100%',
             }}
@@ -72,7 +119,8 @@ const Register = () => {
           <CustomTextInput
             label={'Confirm Password'}
             placeholder={'confirm Password'}
-            value={val => setConfirmPassword(val)}
+            value={confirmPassword}
+            onChangeText={setConfirmPassword}
             containerStyle={{
               width: '100%',
             }}
@@ -101,24 +149,12 @@ const Register = () => {
             fontWeight: '800',
             fontSize: 20,
           }}
-          onPress={() => {
-            if (createEmail === '' || createPassword === '' || confirmPassword === '') {
-              Alert.alert('Incorrect Credentials', 'Please try again!');
-              return;
-            }
-            if (createPassword !== confirmPassword) {
-              Alert.alert('Password Mismatch', 'Passwords do not match!');
-              return;
-            }
-            else {
-              Alert.alert('Registration Successful', 'You can now login with your credentials!');
-              navigation.navigate(ROUTES.LOGIN);
-            }
-          }}
+          onPress={handleRegister}
+          loading={isLoading}
         />
 
         <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
-          <Text>Not register yet?</Text>
+          <Text>Already have an account?</Text>
           <TouchableOpacity
             style={{ marginLeft: 5 }}
             onPress={() => navigation.navigate(ROUTES.LOGIN)}

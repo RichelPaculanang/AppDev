@@ -13,9 +13,7 @@ const ProfileScreen = () => {
       }}
     >
       <Image
-        source={{
-          uri: IMG.LOGO,
-        }}
+        source={IMG.LOGO}
         style={{
           width: 200,
           height: 200,

@@ -3,9 +3,14 @@ import React from 'react';
 import { Image, Text, TouchableOpacity, View } from 'react-native';
 import { IMG, ROUTES } from '../utils';
 
+import { useDispatch } from 'react-redux';
+import { resetLogin } from '../app/reducers/auth';
+
 const HomeScreen = () => {
   const navigation = useNavigation();
+  const dispatch = useDispatch();
   return (
+  
     <View
       style={{
         flex: 1,
@@ -13,33 +18,30 @@ const HomeScreen = () => {
         alignItems: 'center',
       }}
     >
+     <Text style={{ fontSize: 32, fontWeight: 'bold', marginBottom: 20 }}>HomeScreen</Text>
+
       <Image
-        source={{
-          uri: IMG.LOGO,
-          // uri: 'https://www.chachinggroup.com/blog/wp-content/uploads/2016/07/logo-design-in-Thailand.jpg',
-        }}
+        source={IMG.LOGO}
         style={{
-          width: 200,
-          height: 200,
+          width: 250,
+          height: 250,
+          marginBottom: 30,
         }}
       />
-      <Text>HomeScreen</Text>
 
       <TouchableOpacity
         onPress={() => {
-          navigation.navigate(ROUTES.PROFILE);
+          dispatch(resetLogin());
         }}
       >
         <View
           style={{
             padding: 20,
-            backgroundColor: 'green',
-            borderRadius: 20,
+            backgroundColor: 'purple',
+            borderRadius: 10,
           }}
         >
-          <Text style={{ fontSize: 40, color: 'white' }}>
-            GO TO PROFILE SCREEN
-          </Text>
+          <Text style={{ fontSize: 28, color: 'white' }}>LOGOUT</Text>
         </View>
       </TouchableOpacity>
     </View>

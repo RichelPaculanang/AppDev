@@ -1,19 +1,27 @@
-import { useState } from 'react';
-import { Alert, Platform, Text, TouchableOpacity, View } from 'react-native';
+import { useState, useEffect } from 'react';
+import { Alert, Image, Platform, Text, TouchableOpacity, View } from 'react-native';
 
 import { useNavigation } from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
 import CustomButton from '../../components/CustomButton';
 import CustomTextInput from '../../components/CustomTextInput';
 import { ROUTES } from '../../utils';
+import { userLogin } from '../../app/reducers/auth';
 
 const Login = () => {
   // GETTER //SETTER
-  const [emailAdd, setEmailAdd] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
   const navigation = useNavigation();
+  const dispatch = useDispatch();
+  const { data, isLoading, isError } = useSelector(state => state.auth);
 
-  //   useEffect(() => {}, [emailAdd, password]);
+  useEffect(() => {
+    if (isError) {
+      Alert.alert('Login Failed', 'Invalid credentials. Please try again!');
+    }
+  }, [isError]);
 
   const cardStyle = {
     backgroundColor: '#e6dae0',
@@ -36,12 +44,21 @@ const Login = () => {
 
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#f0f0f0' }}>
-      <View style={cardStyle}>
-        <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-          <CustomTextInput
-            label={'Email Address'}
-            placeholder={'email address'}
-            value={val => setEmailAdd(val)}
+      <View style={cardStyle}>      <Image
+        source={require('../../assets/logo.png')}
+        style={{
+          width: 120,
+          height: 120,
+          marginBottom: 20,
+          resizeMode: 'contain',
+          alignSelf: 'center',
+        }}
+      />        <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+            <CustomTextInput
+            label={'Username'}
+            placeholder={'username'}
+            value={username}
+            onChangeText={setUsername}
             containerStyle={{
               width: '100%',
               marginBottom: 15,
@@ -59,7 +76,8 @@ const Login = () => {
           <CustomTextInput
             label={'Password'}
             placeholder={'password'}
-            value={val => setPassword(val)}
+            value={password}
+            onChangeText={setPassword}
             containerStyle={{
               width: '100%',
             }}
@@ -89,10 +107,11 @@ const Login = () => {
             fontSize: 20,
           }}
           onPress={() => {
-            if (emailAdd === '' && password === '') {
-              Alert.alert('Incorrect Credentials', 'Please try again!');
+            if (username === '' || password === '') {
+              Alert.alert('Incorrect Credentials', 'Please fill in all fields!');
               return;
             }
+            dispatch(userLogin({ username, password }));
           }}
         />
 
