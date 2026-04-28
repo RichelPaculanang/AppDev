@@ -11,14 +11,37 @@ import {
   USER_REGISTER_RESET,
 } from '../actions';
 
-const INITIAL_STATE = {
+// Type definitions
+export interface AuthState {
+  data: any | null;
+  isLoading: boolean;
+  isError: boolean;
+  registerMessage: string | null;
+}
+
+interface AuthAction {
+  type: string;
+  payload?: any;
+}
+
+interface LoginPayload {
+  username: string;
+  password: string;
+}
+
+interface RegisterPayload {
+  username: string;
+  password: string;
+}
+
+const INITIAL_STATE: AuthState = {
   data: null,
   isLoading: false,
   isError: false,
   registerMessage: null,
 };
 
-export default function reducer(state = INITIAL_STATE, action) {
+export default function auth(state: AuthState = INITIAL_STATE, action: AuthAction): AuthState {
   console.log(action.type);
   switch (action.type) {
     case USER_LOGIN_REQUEST:
@@ -42,6 +65,7 @@ export default function reducer(state = INITIAL_STATE, action) {
         data: null,
         isLoading: false,
         isError: true,
+        registerMessage: null,
       };
 
     case USER_LOGIN_RESET:
@@ -79,12 +103,12 @@ export default function reducer(state = INITIAL_STATE, action) {
   }
 }
 
-export const userLogin = payload => ({
+export const userLogin = (payload: LoginPayload) => ({
   type: USER_LOGIN,
   payload,
 });
 
-export const userRegister = payload => ({
+export const userRegister = (payload: RegisterPayload) => ({
   type: USER_REGISTER,
   payload,
 });

@@ -6,10 +6,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import CustomButton from '../../components/CustomButton';
 import CustomTextInput from '../../components/CustomTextInput';
 import { ROUTES } from '../../utils';
-import { userLogin } from '../../app/reducers/auth';
+import { userLogin, resetLogin } from '../../app/reducers/auth'; // ✅ added resetLogin
 
 const Login = () => {
-  // GETTER //SETTER
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
@@ -17,9 +16,21 @@ const Login = () => {
   const dispatch = useDispatch();
   const { data, isLoading, isError } = useSelector(state => state.auth);
 
+  // ✅ Success — navigate to Home
+  useEffect(() => {
+    if (data) {
+      navigation.navigate(ROUTES.HOME);
+    }
+  }, [data]);
+
+  // ❌ Error — navigate to ErrorPage
   useEffect(() => {
     if (isError) {
-      Alert.alert('Login Failed', 'Invalid credentials. Please try again!');
+      dispatch(resetLogin()); // ✅ clears isError
+      navigation.navigate(ROUTES.ERROR, {
+        errorCode: '401',
+        errorMessage: 'Invalid credentials. Please try again!',
+      });
     }
   }, [isError]);
 
@@ -28,7 +39,7 @@ const Login = () => {
     borderRadius: 8,
     padding: 28,
     width: '85%',
-    maxWidth:300,
+    maxWidth: 300,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -44,33 +55,28 @@ const Login = () => {
 
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#f0f0f0' }}>
-      <View style={cardStyle}>      <Image
-        source={require('../../assets/logo.png')}
-        style={{
-          width: 120,
-          height: 120,
-          marginBottom: 20,
-          resizeMode: 'contain',
-          alignSelf: 'center',
-        }}
-      />        <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-            <CustomTextInput
+      <View style={cardStyle}>
+        <Image
+          source={require('../../assets/logo.png')}
+          style={{
+            width: 120,
+            height: 120,
+            marginBottom: 20,
+            resizeMode: 'contain',
+            alignSelf: 'center',
+          }}
+        />
+
+        <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+          <CustomTextInput
             label={'Username'}
             placeholder={'username'}
+            placeholderTextColor={'#c71a1a'}
             value={username}
             onChangeText={setUsername}
-            containerStyle={{
-              width: '100%',
-              marginBottom: 15,
-            }}
-            labelStyle={{
-              fontSize: 20,
-              fontWeight: '500',
-            }}
-            textStyle={{
-              fontSize: 20,
-              color: '#000',
-            }}
+            containerStyle={{ width: '100%', marginBottom: 15 }}
+            labelStyle={{ fontSize: 20, color: '#16c0b2', fontWeight: '230' }}
+            textStyle={{ fontSize: 18, color: '#5c0328' }}
           />
 
           <CustomTextInput
@@ -78,22 +84,15 @@ const Login = () => {
             placeholder={'password'}
             value={password}
             onChangeText={setPassword}
-            containerStyle={{
-              width: '100%',
-            }}
-            labelStyle={{
-              fontSize: 20,
-              fontWeight: '500',
-            }}
-            textStyle={{
-              fontSize: 20,
-              color: '#000',
-            }}
+            containerStyle={{ width: '100%' }}
+            labelStyle={{ fontSize: 20, color: '#16c0b2', fontWeight: '500' }}
+            textStyle={{ fontSize: 18, color: '#5c0328' }}
           />
         </View>
 
         <CustomButton
           label={'LOGIN'}
+          loading={isLoading} // ✅ added loading
           containerStyle={{
             marginVertical: 20,
             width: '100%',

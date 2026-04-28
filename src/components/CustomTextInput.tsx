@@ -18,12 +18,13 @@ const CustomTextInput = ({
 
       <TextInput
         placeholder={placeholder}
+        placeholderTextColor={'#c58fbd'}
         value={value}
         onChangeText={onChangeText}
         style={[
           textStyle,
           {
-            width: width * 0.9,
+            width: 240,
             borderBottomWidth: 1,
           },
         ]}
