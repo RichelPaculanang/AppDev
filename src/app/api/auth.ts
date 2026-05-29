@@ -1,4 +1,5 @@
-const BASE_URL = 'http://localhost:8000/api';
+import { API_BASE_URL } from './config';
+
 const options = {
   headers: {
     Accept: 'application/json',
@@ -14,6 +15,7 @@ interface LoginCredentials {
 
 interface RegisterCredentials {
   username: string;
+  email?: string;
   password: string;
 }
 
@@ -25,8 +27,8 @@ interface AuthResponse {
 
 export async function authLogin({ username, password }: LoginCredentials): Promise<AuthResponse> {
   try {
-    console.log('Attempting login to:', BASE_URL + '/login');
-    const response = await fetch(BASE_URL + '/login', {
+    console.log('Attempting login to:', API_BASE_URL + '/login');
+    const response = await fetch(API_BASE_URL + '/login', {
       method: 'POST',
       ...options,
       body: JSON.stringify({
@@ -48,13 +50,14 @@ export async function authLogin({ username, password }: LoginCredentials): Promi
   }
 }
 
-export async function authRegister({ username, password }: RegisterCredentials): Promise<AuthResponse> {
+export async function authRegister({ username, email, password }: RegisterCredentials): Promise<AuthResponse> {
   try {
-    const response = await fetch(BASE_URL + '/register', {
+    const response = await fetch(API_BASE_URL + '/register', {
       method: 'POST',
       ...options,
       body: JSON.stringify({
         username,
+        email,
         password,
       }),
     });

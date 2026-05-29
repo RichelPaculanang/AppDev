@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "731276779635",
+    "project_id": "appdev-chelswear",
+    "storage_bucket": "appdev-chelswear.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:731276779635:android:6f05af61cf1c34ad6fca06",
+        "android_client_info": {
+          "package_name": "com.paculanang"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "731276779635-08q2hjrej0kudhnuqqhigv3c997cr1uu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.paculanang",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "731276779635-mtb0k6jvt14pdt85391htp8j96usabhp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.paculanang",
+            "certificate_hash": "e07c7254676f19691673159e8dc518a4032e5d07"
+          }
+        },
+        {
+          "client_id": "731276779635-1q5r2oa1foqup486665csr3ogflv5dt8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAE00aaw6QY9sVPMmQ86DDzxEU9UULbqMk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "731276779635-1q5r2oa1foqup486665csr3ogflv5dt8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

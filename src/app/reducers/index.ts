@@ -1,55 +1,58 @@
-import { applyMiddleware, combineReducers, createStore, Store, AnyAction } from 'redux';
-import { persistReducer, persistStore, PersistConfig } from 'redux-persist';
+import { applyMiddleware, combineReducers, createStore, Store, AnyAction, Reducer } from 'redux';
+import { persistReducer, persistStore, PersistConfig, Persistor, Storage } from 'redux-persist';
 import createSagaMiddleware from 'redux-saga';
+import auth, { AuthState } from '../reducers/auth';
 
-// Fix 1: Import AuthState as a type only
-import auth from '../reducers/auth';
-import type { AuthState } from '../reducers/auth';
+// Define the persistence key manually since the import is failing
+interface PersistState {
+  _persist: { version: number; rehydrated: boolean };
+}
 
-// Persist config types
+// 1. Storage setup
+const mockStorage: Storage = {
+  getItem: async () => null,
+  setItem: async () => null,
+  removeItem: async () => null,
+};
+
+// 2. State definition incorporating the persistence key
+export interface RootState {
+  auth: AuthState & PersistState;
+}
+
 const authPersistConfig: PersistConfig<AuthState> = {
   key: 'auth',
-  storage: {
-    getItem: async () => null,
-    setItem: async () => null,
-    removeItem: async () => null,
-  } as any,
+  storage: mockStorage,
   whitelist: [],
 };
+
+// 3. Reducer configuration with strict casting
+const rootReducer: Reducer<RootState, AnyAction> = combineReducers({
+  auth: persistReducer(authPersistConfig, auth) as Reducer<AuthState & PersistState, AnyAction>,
+});
 
 const rootPersistConfig: PersistConfig<RootState> = {
   key: 'root',
-  storage: {
-    getItem: async () => null,
-    setItem: async () => null,
-    removeItem: async () => null,
-  } as any,
+  storage: mockStorage,
   whitelist: [],
 };
-
-// Root state type
-export interface RootState {
-  auth: AuthState;
-}
-
-// Combine Reducers
-const rootReducer = combineReducers<RootState>({
-  auth: persistReducer(authPersistConfig, auth) as any,
-});
 
 const persistedReducer = persistReducer(rootPersistConfig, rootReducer);
 
 export interface StoreWithPersistor {
   store: Store<RootState, AnyAction>;
-  persistor: any;
+  persistor: Persistor;
   runSaga: ReturnType<typeof createSagaMiddleware>['run'];
 }
 
 export default function configureStore(): StoreWithPersistor {
   const sagaMiddleware = createSagaMiddleware();
-  const store = createStore(persistedReducer, applyMiddleware(sagaMiddleware)) as Store<RootState, AnyAction>;
+  const store = createStore(persistedReducer, applyMiddleware(sagaMiddleware));
   const persistor = persistStore(store);
-  const runSaga = sagaMiddleware.run;
-
-  return { store, persistor, runSaga };
+  
+  return { 
+    store, 
+    persistor, 
+    runSaga: sagaMiddleware.run 
+  };
 }

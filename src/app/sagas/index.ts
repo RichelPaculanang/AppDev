@@ -1,6 +1,6 @@
 import { applyMiddleware, combineReducers, createStore as createReduxStore, Store, AnyAction } from 'redux';
 import createSagaMiddleware from 'redux-saga';
-import { all, AllEffect, CallEffect } from 'redux-saga/effects';
+import { all } from 'redux-saga/effects';
 
 import auth from '../reducers/auth';
 import { userLogin, watchUserRegister } from './auth';

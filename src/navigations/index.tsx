@@ -1,13 +1,15 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { useEffect } from 'react';
-import { Platform, StatusBar } from 'react-native';
+import { Platform, StatusBar, View } from 'react-native';
 
 import AuthNav from './AuthNav';
 import MainNav from './MainNav';
+import FloatingBottomTab from '../components/FloatingBottomTab';
 import { useSelector } from 'react-redux';
+import type { RootState } from '../app/reducers';
 
 export default () => {
-  const { data } = useSelector(state => state.auth);
+  const { data } = useSelector((state: RootState) => state.auth);
 
   useEffect(() => {
     if (Platform.OS === 'android') {

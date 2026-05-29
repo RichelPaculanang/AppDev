@@ -4,3 +4,4 @@ import { userLogin, watchUserRegister } from './sagas/auth';
 export default function* rootSaga() {
   yield all([userLogin(), watchUserRegister()]);
 }
+

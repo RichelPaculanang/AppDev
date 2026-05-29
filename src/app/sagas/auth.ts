@@ -31,6 +31,7 @@ interface LoginPayload {
 
 interface RegisterPayload {
   username: string;
+  email: string;
   password: string;
 }
 
@@ -48,6 +49,7 @@ export function* userLoginAsync(action: UserLoginAction): UserLoginEffect {
   yield put({ type: USER_LOGIN_REQUEST });
   try {
     const response = yield call(authLogin, action.payload);
+    console.log('LOGIN RESPONSE:', response);
     yield put({ type: USER_LOGIN_COMPLETED, payload: response });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : 'Login failed';

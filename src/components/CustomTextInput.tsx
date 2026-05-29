@@ -1,7 +1,16 @@
 import { Dimensions, Text, View } from 'react-native';
 import { TextInput } from 'react-native-gesture-handler';
 
-const CustomTextInput = ({
+interface CustomTextInput {
+  placeholder: string;
+  label: string;
+  labelStyle: any;
+  value: string;
+  onChangeText: (text: string) => void;
+  containerStyle?: any;
+  textStyle?: any;
+}
+const CustomTextInput: React.FC<CustomTextInput> = ({
   placeholder,
   label,
   labelStyle,

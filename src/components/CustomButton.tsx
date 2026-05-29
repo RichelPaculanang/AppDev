@@ -4,7 +4,17 @@ import {
   Text,
   TouchableOpacity,
   View,
+  ViewStyle,
+  TextStyle,
 } from 'react-native';
+
+interface CustomButtonProps {
+  containerStyle?: ViewStyle;
+  label: string;
+  textStyle?: TextStyle;
+  onPress: () => void;
+  loading?: boolean;
+}
 
 const CustomButton = ({
   containerStyle,
@@ -12,7 +22,7 @@ const CustomButton = ({
   textStyle,
   onPress,
   loading,
-}) => {
+}: CustomButtonProps) => {
   const { width, height } = Dimensions.get('window');
 
   return (
@@ -22,13 +32,11 @@ const CustomButton = ({
           <ActivityIndicator size={'large'} color={'blue'} />
         </View>
       ) : (
-        <View style={containerStyle}>
-          <TouchableOpacity onPress={onPress}>
-            <View style={{ padding: width * 0.014 }}>
-              <Text style={textStyle}>{label}</Text>
-            </View>
-          </TouchableOpacity>
-        </View>
+        <TouchableOpacity onPress={onPress} style={containerStyle} activeOpacity={0.8}>
+          <View style={{ padding: width * 0.014, alignItems: 'center' }}>
+            <Text style={textStyle}>{label}</Text>
+          </View>
+        </TouchableOpacity>
       )}
     </>
   );

@@ -5,5 +5,7 @@ export default {
 
   // Main
   HOME: 'Home',
+  SHOP: 'Shop',
+  ORDERS: 'Orders',
   PROFILE: 'Profile',
 };

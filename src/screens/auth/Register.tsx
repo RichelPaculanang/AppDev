@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Alert, Image, Platform, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, Platform, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 
 import { useNavigation } from '@react-navigation/native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -25,15 +25,16 @@ const cardStyle = {
       elevation: 8,
     },
   }),
-};
+} as ViewStyle;
 const Register = () => {
   const [createUsername, setCreateUsername] = useState('');
+  const [createEmail, setCreateEmail] = useState('');
   const [createPassword, setCreatePassword] = useState(''); 
   const [confirmPassword, setConfirmPassword] = useState('');
 
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const dispatch = useDispatch();
-  const { isLoading, isError, registerMessage } = useSelector(state => state.auth);
+  const { isLoading, isError, registerMessage } = useSelector((state: any) => state.auth);
 
   useEffect(() => {
     if (registerMessage && !isError) {
@@ -49,9 +50,9 @@ const Register = () => {
 
   const handleRegister = () => {
 
-    console.log("REGISTER DATA:", createUsername, createPassword, confirmPassword );
+    console.log("REGISTER DATA:", createUsername, createEmail, createPassword, confirmPassword );
 
-    if (createUsername === '' || createPassword === '' || confirmPassword === '') {
+    if (createUsername === '' || createEmail === '' || createPassword === '' || confirmPassword === '') {
       Alert.alert('Incomplete Form', 'Please fill in all fields!');
       return;
     }
@@ -60,8 +61,9 @@ const Register = () => {
       return;
     }
     dispatch(userRegister({
+      username: createUsername,
+      email: createEmail,
       password: createPassword,
-      username: createUsername
     }));
   };
 
@@ -84,6 +86,25 @@ const Register = () => {
             placeholder={'username'}
             value={createUsername}
             onChangeText={setCreateUsername}
+            containerStyle={{
+              width: '100%',
+              marginBottom: 15,
+            }}
+            labelStyle={{
+              fontSize: 20,
+              fontWeight: '500',
+            }}
+            textStyle={{
+              fontSize: 20,
+              color: '#000',
+            }}
+          />
+
+          <CustomTextInput
+            label={'Email'}
+            placeholder={'email@example.com'}
+            value={createEmail}
+            onChangeText={setCreateEmail}
             containerStyle={{
               width: '100%',
               marginBottom: 15,
